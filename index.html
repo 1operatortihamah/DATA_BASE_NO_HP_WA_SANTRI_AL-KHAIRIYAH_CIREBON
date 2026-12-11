@@ -388,7 +388,7 @@
             </div>
         </div>
 
-        <!-- DATA SISWA -->
+        <!-- DATA SANTRI -->
         <div class="table-container">
 
             <div id="loading">
@@ -406,7 +406,7 @@
                     <thead>
                         <tr>
                             <th>No</th>
-                            <th>Nama Siswa</th>
+                            <th>Nama Santri</th>
                             <th>Kelas</th>
                             <th>No HP / WhatsApp</th>
                             <th>WhatsApp</th>
@@ -417,7 +417,7 @@
             </div>
 
             <div id="empty" class="empty">
-                Data siswa tidak ditemukan.
+                Data santri tidak ditemukan.
             </div>
 
         </div>
@@ -426,10 +426,10 @@
         <!-- FORM INPUT DATA -->
         <div class="modal" id="inputModal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
             <div class="modal-card">
-                <h2 id="formTitle">Input Data Siswa</h2>
+                <h2 id="formTitle">Input Data Santri</h2>
                 <form id="studentForm" onsubmit="submitStudent(event)">
                     <div class="form-group">
-                        <label for="inputNama">Nama Siswa *</label>
+                        <label for="inputNama">Nama Santri *</label>
                         <input id="inputNama" name="nama" type="text" required maxlength="120" placeholder="Masukkan nama siswa">
                     </div>
                     <div class="form-group">
@@ -451,13 +451,13 @@
 
         <!-- FOOTER -->
         <div class="footer">
-            Database Kontak SANTRI • PONDOK PESANTREN AL KHAIRIYAH CIREBON
+            Database Kontak Santri • PONDOK PESANTREN AL-KHAIRIYAH CIREBON
         </div>
 
     </div>
 
     <script>
-        const GOOGLE_API = "https://script.google.com/macros/s/AKfycbwq5_upfpC-nAjmSp7rWPe3FPwuhbDh4-PHrDPckVg8468zTwln0zwH8KLnbwQnCY5h7A/exec";
+        const GOOGLE_API = "https://script.google.com/macros/s/AKfycbwxFiGrF1DDEWP3vjukNF1MaGlNmio51VVvCYoXUJiAHOwH5O2mOPDRlS4BYL4_d4cZxg/exec";
         let semuaData = [];
         let dataTampil = []; // Menyimpan data yang saat ini aktif/difilter
 
@@ -664,8 +664,18 @@
             displayData(dataTampil);
         }
 
-        // FUNGSI UNTUK EKSPOR KE EXCEL
+        // FUNGSI UNTUK EKSPOR KE EXCEL DENGAN PASSWORD
         function downloadExcel() {
+            const password = prompt("Masukkan password untuk mengunduh Excel:");
+
+            // Batalkan jika password kosong, dibatalkan, atau salah
+            if (password !== "1") {
+                if (password !== null) {
+                    alert("Password salah! Download Excel dibatalkan.");
+                }
+                return;
+            }
+
             if (!dataTampil || dataTampil.length === 0) {
                 alert("Tidak ada data untuk diunduh!");
                 return;
